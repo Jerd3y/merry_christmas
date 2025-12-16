@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Merry Christmas 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    
+    <!-- Music Control -->
+    <button id="music-btn" class="music-control" title="Toggle Music">🎵</button>
+    
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/6/61/We_Wish_You_a_Merry_Christmas_-_Kevin_MacLeod.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Flying Santa with Sleigh (Based on Reference) -->
+    <div class="santa-container">
+        <div class="santa-group">
+            <!-- 3 Reindeer -->
+            <div class="reindeer-group">
+                <!-- Reindeer 1 (Front) -->
+                <div class="cute-reindeer reindeer-1">
+                    <div class="cr-head">
+                        <div class="cr-ear-left"></div>
+                        <div class="cr-ear-right"></div>
+                        <div class="cr-antler-left"></div>
+                        <div class="cr-antler-right"></div>
+                        <div class="cr-eye-left"></div>
+                        <div class="cr-eye-right"></div>
+                        <div class="cr-nose"></div>
+                        <div class="cr-blush-left"></div>
+                        <div class="cr-blush-right"></div>
+                    </div>
+                    <div class="cr-body">
+                        <div class="cr-tail"></div>
+                    </div>
+                    <div class="cr-legs">
+                        <div class="cr-leg fl"></div>
+                        <div class="cr-leg fr"></div>
+                        <div class="cr-leg bl"></div>
+                        <div class="cr-leg br"></div>
+                    </div>
+                    <div class="cr-rein"></div>
+                </div>
+
+                <!-- Reindeer 2 (Middle) -->
+                <div class="cute-reindeer reindeer-2">
+                    <div class="cr-head">
+                        <div class="cr-ear-left"></div>
+                        <div class="cr-ear-right"></div>
+                        <div class="cr-antler-left"></div>
+                        <div class="cr-antler-right"></div>
+                        <div class="cr-eye-left"></div>
+                        <div class="cr-eye-right"></div>
+                        <div class="cr-nose"></div> 
+                         <div class="cr-blush-left"></div>
+                        <div class="cr-blush-right"></div>
+                    </div>
+                    <div class="cr-body">
+                        <div class="cr-tail"></div>
+                    </div>
+                    <div class="cr-legs">
+                         <div class="cr-leg fl"></div>
+                        <div class="cr-leg fr"></div>
+                        <div class="cr-leg bl"></div>
+                        <div class="cr-leg br"></div>
+                    </div>
+                    <div class="cr-rein"></div>
+                </div>
+
+                <!-- Reindeer 3 (Back) -->
+                <div class="cute-reindeer reindeer-3">
+                     <div class="cr-head">
+                        <div class="cr-ear-left"></div>
+                        <div class="cr-ear-right"></div>
+                        <div class="cr-antler-left"></div>
+                        <div class="cr-antler-right"></div>
+                        <div class="cr-eye-left"></div>
+                        <div class="cr-eye-right"></div>
+                        <div class="cr-nose"></div>
+                         <div class="cr-blush-left"></div>
+                        <div class="cr-blush-right"></div>
+                    </div>
+                    <div class="cr-body">
+                        <div class="cr-tail"></div>
+                    </div>
+                    <div class="cr-legs">
+                         <div class="cr-leg fl"></div>
+                        <div class="cr-leg fr"></div>
+                        <div class="cr-leg bl"></div>
+                        <div class="cr-leg br"></div>
+                    </div>
+                     <div class="cr-rein-connect"></div>
+                </div>
+            </div>
+
+            <!-- Sleigh and Santa -->
+            <div class="sleigh-wrapper">
+                <div class="sleigh-connection"></div>
+                <!-- Presents -->
+                <div class="presents">
+                    <div class="bag-of-gifts"></div> <!-- New Bag -->
+                    <div class="present p-1"></div>
+                    <div class="present p-2"></div>
+                    <div class="present p-3"></div>
+                </div>
+
+                <!-- Santa -->
+                <div class="santa" id="santa-trigger">
+                    <div class="santa-click-hint">Click Me!</div>
+                    <div class="santa-hat">
+                        <div class="santa-hat-pom"></div>
+                    </div>
+                    <div class="santa-face">
+                        <div class="santa-eyes">
+                            <div class="santa-eye"></div>
+                            <div class="santa-eye"></div>
+                        </div>
+                        <div class="santa-cheeks">
+                             <div class="santa-cheek"></div>
+                            <div class="santa-cheek"></div>
+                        </div>
+                        <div class="santa-nose"></div>
+                        <div class="santa-beard"></div>
+                         <div class="santa-mouth"></div>
+                    </div>
+                    <div class="santa-body">
+                         <div class="santa-arm">
+                             <div class="santa-mitten"></div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Sleigh -->
+                <div class="sleigh">
+                    <div class="sleigh-body-main"></div>
+                    <div class="sleigh-scroll-front"></div>
+                    <div class="sleigh-scroll-back"></div>
+                    <div class="sleigh-runner-main">
+                        <div class="sleigh-runner-curl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Stars Background -->
+    <div class="floating-decorations">
+        <span class="floating-star">⭐</span>
+        <span class="floating-star">✨</span>
+        <span class="floating-star">⭐</span>
+        <span class="floating-star">✨</span>
+        <span class="floating-star">⭐</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Cute Spying Snowman -->
+        <div class="snowman-spy">
+            <div class="snowman-spy-body">
+                <!-- Arms with Mittens -->
+                <div class="spy-arm-left">
+                    <div class="spy-mitten"></div>
+                </div>
+                <div class="spy-arm-right">
+                    <div class="spy-mitten"></div>
+                </div>
+                
+                <!-- Head -->
+                <div class="spy-head">
+                    <!-- Top Hat -->
+                    <div class="spy-hat">
+                        <div class="spy-hat-top"></div>
+                        <div class="spy-hat-brim"></div>
+                    </div>
+                    
+                    <!-- Happy Closed Eyes -->
+                    <div class="spy-eyes">
+                        <div class="spy-eye"></div>
+                        <div class="spy-eye"></div>
+                    </div>
+                    
+                    <!-- Pink Cheeks -->
+                    <div class="spy-cheeks">
+                        <div class="spy-cheek"></div>
+                        <div class="spy-cheek"></div>
+                    </div>
+                    
+                    <!-- Orange Carrot Nose -->
+                    <div class="spy-nose"></div>
+                    
+                    <!-- Cute Smile -->
+                    <div class="spy-smile"></div>
+                </div>
+                
+                <!-- Scarf -->
+                <div class="spy-scarf">
+                    <div class="spy-scarf-wrap"></div>
+                    <div class="spy-scarf-tail"></div>
+                </div>
+                
+                <!-- Body -->
+                <div class="spy-body"></div>
+            </div>
+        </div>
+
+        <!-- Envelope -->
+        <div class="envelope-wrapper">
+            <div class="chimney">
+                <div class="chimney-body"></div>
+                <div class="chimney-top"></div>
+            </div>
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="card">
+                    <h1>Merry Christmas, Sydney! 🎄</h1>
+                    <p>Wishing you a holiday season filled with joy, blessings, and love! ✨🎅</p>
+                    <div class="decorative-elements">
+                        <span class="decorative-star">⭐</span>
+                        <span class="decorative-star">🎄</span>
+                        <span class="decorative-star">⭐</span>
+                    </div>
+                </div>
+                
+                <!-- Gingerbread House Front (Replaces bottom/side flaps logic for the visual) -->
+                <div class="gingerbread-front">
+                    <div class="gb-window left-window">
+                        <div class="gb-pane"></div>
+                        <div class="gb-sill"></div>
+                    </div>
+                    
+                    <div class="gb-door">
+                        <div class="gb-door-frame"></div>
+                        <div class="gb-door-knob"></div>
+                    </div>
+
+                    <div class="gb-window right-window">
+                        <div class="gb-pane"></div>
+                        <div class="gb-sill"></div>
+                    </div>
+
+                    <div class="gb-text">
+                        NORTH POLE<br>FROM: ALZ
+                    </div>
+                </div>
+
+                <!-- Top Flap (Roof) -->
+                <div class="flap flap-top">
+                    <!-- Candies on the roof -->
+                    <div class="roof-candies">
+                        <div class="candy c1"></div>
+                        <div class="candy c2"></div>
+                        <div class="candy c3"></div>
+                        <div class="candy c4"></div>
+                        <div class="candy c5"></div>
+                        <div class="candy c6"></div>
+                        <div class="candy c7"></div>
+                        <div class="candy c8"></div>
+                        <div class="candy c9"></div>
+                        <div class="candy c10"></div>
+                        <div class="candy c11"></div>
+                    </div>
+                    <div class="roof-icing"></div>
+                </div>
+                
+                <div class="wax-seal"></div>
+            </div>
+            <div class="click-hint">Click to open! 💌</div>
+            <button id="edit-btn" class="edit-btn">✏️ Edit Message</button>
+        </div>
+    </div>
+
+    <!-- Chase Scene in Footer -->
+    <div class="chase-scene">
+        <!-- Running Snowman (Improved) -->
+        <div class="running-snowman">
+            <div class="running-snowman-body">
+                <!-- Arms -->
+                <div class="run-arm-left"><div class="run-mitten"></div></div>
+                <div class="run-arm-right"><div class="run-mitten"></div></div>
+                
+                <!-- Head -->
+                <div class="run-head">
+                    <div class="run-hat">
+                        <div class="run-hat-top"></div>
+                        <div class="run-hat-brim"></div>
+                    </div>
+                    <div class="run-eyes">
+                        <div class="run-eye"></div>
+                        <div class="run-eye"></div>
+                    </div>
+                    <div class="run-nose"></div>
+                    <div class="run-mouth"></div>
+                    <div class="run-cheeks">
+                           <div class="run-cheek"></div>
+                           <div class="run-cheek"></div>
+                    </div>
+                </div>
+                
+                <!-- Scarf -->
+                <div class="run-scarf">
+                    <div class="run-scarf-tail"></div>
+                </div>
+                
+                <!-- Body Parts -->
+                <div class="run-middle">
+                    <div class="run-buttons">
+                        <div class="run-button"></div>
+                        <div class="run-button"></div>
+                    </div>
+                </div>
+                <div class="run-bottom"></div>
+            </div>
+        </div>
+
+        <!-- Chasing Reindeer (facing right - chase direction) -->
+        <div class="chasing-reindeer">
+            <div class="reindeer-body">
+                <div class="reindeer-torso">
+                    <!-- Head on right side (facing movement direction) -->
+                    <div class="reindeer-head">
+                        <div class="reindeer-antlers">
+                            <div class="antler antler-left"></div>
+                            <div class="antler antler-right"></div>
+                        </div>
+                        <div class="reindeer-eye"></div>
+                        <div class="reindeer-nose"></div>
+                    </div>
+                    <!-- Tail on left side (back) -->
+                    <div class="reindeer-tail"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg"></div>
+                    <div class="reindeer-leg"></div>
+                    <div class="reindeer-leg"></div>
+                    <div class="reindeer-leg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ground Snow -->
+    <div class="footer-ground"></div>
+
+    <!-- Gerbera Daisies -->
+    <div class="flowers-left">
+        <div class="daisy d1">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+        <div class="daisy d2">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+        <div class="daisy d3">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+    </div>
+
+    <div class="flowers-right">
+        <div class="daisy d4">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+        <div class="daisy d5">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+        <div class="daisy d6">
+            <div class="daisy-center"></div>
+            <div class="daisy-petals"></div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal">
+            <h2>Personalize Card</h2>
+            <div class="form-group">
+                <label for="recipient-name">To:</label>
+                <input type="text" id="recipient-name" placeholder="Recipient's Name">
+            </div>
+            <div class="form-group">
+                <label for="custom-message">Message:</label>
+                <textarea id="custom-message" rows="3" placeholder="Write your warm wishes..."></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button id="save-msg" class="btn-save">Save</button>
+                <button id="cancel-msg" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Moon for Santa Trigger -->
+    <div class="moon">
+        <div class="crater c1"></div>
+        <div class="crater c2"></div>
+        <div class="crater c3"></div>
+    </div>
+    <div class="moon-hint">Click the Moon! 🌙</div>
+
+    <!-- GCash Modal -->
+    <div class="modal-overlay" id="gcash-modal">
+        <div class="modal gcash-content">
+            <span class="close-btn" id="close-gcash">&times;</span>
+            <h2>Pamasko naman dyan! 🧧</h2>
+            <p>kahit magkano tatanggapin ko</p>
+            <div class="gcash-qr-placeholder">
+                <img src="gcash.jpeg" alt="GCash QR Code" style="width:200px; height:auto; border:2px solid #007bff; border-radius:10px;">
+            </div>
+            <p>Thank you! 💙</p>
+        </div>
+    </div>
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

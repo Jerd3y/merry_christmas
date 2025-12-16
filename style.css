@@ -1,0 +1,2108 @@
+:root {
+  --primary-color: #f5f5f5;
+  --secondary-color: #e8e8e8;
+  --accent-color: #c0392b;
+  --gold: #f1c40f;
+  --bg-color: #1a5276;
+  --envelope-width: 300px;
+  --envelope-height: 200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0d2840 0%, #1a5276 40%, #2c3e50 100%);
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+#snow-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.main-container {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+/* ==================== */
+/* FLYING SANTA SCENE   */
+/* ==================== */
+
+.santa-container {
+  position: fixed;
+  top: 140px; /* Lower starting position */
+  left: -600px;
+  z-index: 100;
+  /* animation removed to wait for trigger */
+  pointer-events: none; /* Container passes events, but children can capture if auto */
+  transform: scale(0.85);
+}
+
+@keyframes santaFly {
+  0% { left: -600px; top: 140px; transform: scale(0.85) rotate(1deg); }
+  25% { top: 160px; transform: scale(0.85) rotate(-1deg); }
+  50% { top: 130px; transform: scale(0.85) rotate(2deg); }
+  75% { top: 150px; transform: scale(0.85) rotate(0deg); }
+  100% { left: calc(100% + 600px); top: 140px; transform: scale(0.85) rotate(1deg); }
+}
+
+.santa-group {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  position: relative;
+}
+
+/* --- 3 CUTE REINDEER (facing RIGHT) --- */
+.reindeer-group {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 20px;
+  position: relative;
+  margin-left: 25px;
+  transform: scaleX(-1);
+}
+
+.cute-reindeer {
+  width: 55px;
+  height: 45px;
+  position: relative;
+  animation: trotBounce 0.4s ease-in-out infinite;
+}
+
+.reindeer-2 { animation-delay: 0.1s; }
+.reindeer-3 { animation-delay: 0.2s; }
+
+@keyframes trotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Connection Reins between reindeer */
+.cute-reindeer::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: -25px;
+  width: 30px;
+  height: 2px;
+  background: #5d4037;
+  transform: rotate(5deg);
+  z-index: -1;
+}
+
+.reindeer-3::after { display: none; }
+
+/* Reindeer Body */
+.cr-body {
+  width: 40px;
+  height: 30px;
+  background: #a1887f;
+  border-radius: 15px;
+  position: absolute;
+  bottom: 5px;
+  right: 0;
+  z-index: 2;
+}
+
+/* Tail on RIGHT side (back) */
+.cr-tail {
+  position: absolute;
+  top: 5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  background: #a1887f;
+  border-radius: 50%;
+}
+
+/* Head on LEFT side - facing right (direction of travel) */
+.cr-head {
+  width: 30px;
+  height: 28px;
+  background: #a1887f;
+  border-radius: 50%;
+  position: absolute;
+  top: -5px;
+  left: 0;
+  z-index: 3;
+}
+
+/* Ears */
+.cr-ear-left, .cr-ear-right {
+  position: absolute;
+  top: -5px;
+  width: 8px;
+  height: 12px;
+  background: #a1887f;
+  border-radius: 50%;
+}
+.cr-ear-left { left: 5px; transform: rotate(-30deg); }
+.cr-ear-right { left: 15px; transform: rotate(30deg); }
+
+/* Antlers */
+.cr-antler-left, .cr-antler-right {
+  position: absolute;
+  top: -18px;
+  width: 4px;
+  height: 16px;
+  background: #ffe0b2;
+  border-radius: 2px;
+}
+.cr-antler-left { left: 6px; transform: rotate(-20deg); }
+.cr-antler-right { left: 18px; transform: rotate(20deg); }
+.cr-antler-left::before {
+  content: ''; position: absolute; top: 5px; left: -5px; width: 4px; height: 8px; background: #ffe0b2; transform: rotate(-45deg); border-radius: 2px;
+}
+.cr-antler-right::before {
+  content: ''; position: absolute; top: 5px; right: -5px; width: 4px; height: 8px; background: #ffe0b2; transform: rotate(45deg); border-radius: 2px;
+}
+
+/* Nose on LEFT side of head (pointing forward/right) */
+.cr-nose {
+  position: absolute;
+  top: 14px;
+  left: -5px;
+  width: 8px;
+  height: 7px;
+  background: #d32f2f;
+  border-radius: 50%;
+}
+.reindeer-1 .cr-nose {
+  background: #ff0000;
+  box-shadow: 0 0 10px #ff0000;
+  animation: noseGlow 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes noseGlow {
+  0% { box-shadow: 0 0 5px #ff0000; }
+  100% { box-shadow: 0 0 15px #ff0000; }
+}
+
+/* Eyes */
+.cr-eye-left, .cr-eye-right {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: 4px;
+  background: #333;
+  border-radius: 50%;
+}
+.cr-eye-left { left: 8px; }
+.cr-eye-right { left: 16px; }
+
+/* Blush */
+.cr-blush-left, .cr-blush-right {
+  position: absolute;
+  top: 16px;
+  width: 6px;
+  height: 4px;
+  background: #ffcdcf;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.cr-blush-left { left: 6px; }
+.cr-blush-right { left: 18px; }
+
+/* Legs with running animation */
+.cr-legs {
+  position: absolute;
+  bottom: -12px;
+  right: 5px;
+  width: 35px;
+  height: 15px;
+  z-index: 1;
+}
+
+.cr-leg {
+  position: absolute;
+  width: 5px;
+  height: 18px;
+  background: #8d6e63;
+  border-radius: 3px;
+  transform-origin: top;
+}
+
+.fl { left: 0; animation: trot 0.3s ease-in-out infinite; }
+.fr { left: 8px; animation: trot 0.3s ease-in-out infinite 0.15s; }
+.bl { left: 22px; animation: trot 0.3s ease-in-out infinite 0.075s; }
+.br { left: 30px; animation: trot 0.3s ease-in-out infinite 0.225s; }
+
+@keyframes trot {
+  0%, 100% { transform: rotate(-25deg); }
+  50% { transform: rotate(25deg); }
+}
+
+/* Sleigh Connection (Rein) */
+.sleigh-connection {
+  position: absolute;
+  right: -55px; /* Extend further to reach reindeer */
+  top: 8px; /* Align with Santa's hand */
+  width: 70px; /* Longer to span gap */
+  height: 25px; /* Height for arc */
+  border-top: 2px solid #5d4037; /* Create arc */
+  border-radius: 50% 50% 0 0; /* Arch shape */
+  transform-origin: left;
+  transform: rotate(-5deg); 
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* --- SLEIGH & SANTA & GIFTS --- */
+.sleigh-wrapper {
+  position: relative;
+  width: 140px;
+  height: 90px;
+}
+
+.sleigh {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sleigh-body-main {
+  position: absolute;
+  bottom: 12px;
+  left: 5px;
+  width: 110px;
+  height: 50px;
+  background: #5d4037; /* Darker wood */
+  border-radius: 10px 20px 30px 10px;
+  border-top: 5px solid #a1887f; /* Trim */
+  z-index: 5;
+  box-shadow: inset 0 -5px 10px rgba(0,0,0,0.3);
+}
+
+.sleigh-scroll-back {
+  display: none; /* Simplify */
+}
+
+.sleigh-scroll-front {
+  position: absolute;
+  top: 30px;
+  right: 15px;
+  width: 35px;
+  height: 35px;
+  border-left: 6px solid #a1887f;
+  border-radius: 50%;
+  transform: rotate(20deg);
+  z-index: 6;
+}
+
+.sleigh-runner-main {
+  position: absolute;
+  bottom: 0;
+  left: -5px;
+  width: 130px;
+  height: 6px;
+  background: #cfd8dc; /* Metal runner */
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+}
+
+.sleigh-runner-curl {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-left: 5px solid #cfd8dc;
+  border-bottom: 5px solid #cfd8dc;
+  border-radius: 0 0 0 20px;
+}
+
+/* Bag of Gifts */
+.bag-of-gifts {
+  position: absolute;
+  bottom: 25px; /* Sit in sleigh */
+  left: 0px; /* Behind Santa */
+  width: 50px; /* Bigger */
+  height: 55px; /* Bigger */
+  background: #795548; /* Slightly darker brown */
+  border-radius: 40% 40% 50% 50%;
+  transform: rotate(-8deg); /* Tilt back a bit */
+  z-index: 3; /* Behind Santa body */
+  box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3);
+}
+
+.bag-of-gifts::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px; /* Bigger tie */
+  height: 18px;
+  background: #795548;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 #3e2723; /* Tie */
+}
+
+/* Santa */
+.santa {
+  position: absolute;
+  bottom: 25px;
+  left: 30px;
+  width: 70px;
+  height: 80px;
+  z-index: 20; /* High z-index */
+  cursor: pointer;
+  pointer-events: auto !important; /* Force clickability */
+  transition: transform 0.2s;
+}
+
+.santa:hover {
+    transform: scale(1.1);
+}
+
+.santa-click-hint {
+    position: absolute;
+    top: -35px; /* Higher up */
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 16px; /* Bigger text */
+    font-weight: bold;
+    color: #d32f2f; /* Red text */
+    white-space: nowrap;
+    opacity: 1; /* Always visible */
+    transition: opacity 0.3s;
+    pointer-events: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    border: 1px solid #d32f2f;
+    animation: bounceHint 1s infinite alternate;
+}
+
+@keyframes bounceHint {
+    from { transform: translateX(-50%) translateY(0); }
+    to { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Remove hover requirement since it's always visible now */
+.santa:hover .santa-click-hint {
+    opacity: 1;
+}
+
+.santa-body {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 50px;
+  height: 45px;
+  background: #d32f2f;
+  border-radius: 25px 25px 10px 10px;
+  box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+  z-index: 4;
+}
+
+/* Belt */
+.santa-body::after {
+  content: '';
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #212121;
+}
+
+.santa-face {
+  position: absolute;
+  top: 5px;
+  left: 15px;
+  width: 40px;
+  height: 40px;
+  background: #ffe0b2;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.santa-beard {
+  position: absolute;
+  bottom: -5px;
+  left: -2px;
+  width: 44px;
+  height: 35px;
+  background: #fff;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.santa-eyes {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 6;
+}
+
+.santa-eye {
+  width: 4px; height: 4px; background: #222; border-radius: 50%;
+}
+
+.santa-nose {
+  position: absolute;
+  top: 18px; left: 50%; transform: translateX(-50%); width: 8px; height: 6px; background: #ef9a9a; border-radius: 50%;
+  z-index: 6;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -12px;
+  left: 8px;
+  width: 45px;
+  height: 40px;
+  background: #d32f2f;
+  border-radius: 50% 50% 0 0; /* More rounded */
+  z-index: 7;
+  transform: rotate(-10deg);
+}
+
+.santa-hat::before {
+  content: ''; position: absolute; bottom: 0; left: -5px; width: 55px; height: 12px; background: #fff; border-radius: 10px;
+}
+
+.santa-hat-pom {
+  position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; background: #fff; border-radius: 50%;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.santa-arm {
+  position: absolute;
+  top: 25px;
+  right: -5px; /* Stick out towards reins */
+  width: 25px;
+  height: 10px;
+  background: #d32f2f;
+  border-radius: 5px;
+  transform-origin: left;
+  transform: rotate(-15deg);
+  z-index: 8;
+}
+
+.santa-mitten {
+  position: absolute;
+  right: -8px;
+  top: -4px;
+  width: 14px;
+  height: 18px;
+  background: #1a237e; /* Blue mitten */
+  border-radius: 50%;
+}
+
+/* ==================== */
+/* CUTE SPYING SNOWMAN  */
+/* ==================== */
+
+.snowman-spy {
+  position: relative;
+  z-index: 5;
+  margin-right: -20px;
+  margin-bottom: 20px;
+  /* Initial Position behind/left */
+  position: absolute;
+  left: -80px;
+  bottom: 0;
+  z-index: -1;
+  animation: peekAnimation 3s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.snowman-spy:hover {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+@keyframes peekAnimation {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(10px) rotate(5deg); }
+  50% { transform: translateX(0) rotate(0deg); }
+  75% { transform: translateX(5px) rotate(-3deg); }
+}
+
+.snowman-spy-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spy-head {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1), inset -5px -5px 15px rgba(0,0,0,0.05);
+  z-index: 3;
+  border: 3px solid #333;
+}
+
+.spy-eyes {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.spy-eye {
+  width: 12px;
+  height: 6px;
+  border-bottom: 3px solid #333;
+  border-radius: 0 0 50% 50%;
+}
+
+.spy-cheeks {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.spy-cheek {
+  width: 12px;
+  height: 8px;
+  background: #ffb6c1;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.spy-nose {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-20%);
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 12px solid #ff9800;
+  border-radius: 2px;
+  z-index: 10;
+}
+
+.spy-smile {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 8px;
+  border: 3px solid #333;
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+}
+
+.spy-hat {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.spy-hat-top {
+  width: 35px;
+  height: 30px;
+  background: linear-gradient(180deg, #3d3d3d 0%, #1a1a1a 100%);
+  border-radius: 5px 5px 0 0;
+  border: 3px solid #333;
+  border-bottom: none;
+}
+
+.spy-hat-brim {
+  width: 50px;
+  height: 8px;
+  background: linear-gradient(180deg, #3d3d3d 0%, #1a1a1a 100%);
+  border-radius: 4px;
+  border: 3px solid #333;
+  margin-left: -7.5px;
+}
+
+.spy-body {
+  width: 90px;
+  height: 85px;
+  background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 50%;
+  margin-top: -15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1), inset -5px -5px 15px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 2;
+  border: 3px solid #333;
+}
+
+.spy-scarf {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.spy-scarf-wrap {
+  width: 75px;
+  height: 15px;
+  background: #e74c3c;
+  border-radius: 5px;
+  border: 2px solid #c0392b;
+}
+
+.spy-scarf-tail {
+  position: absolute;
+  top: 10px;
+  right: 5px;
+  width: 15px;
+  height: 35px;
+  background: #e74c3c;
+  border-radius: 0 0 8px 8px;
+  border: 2px solid #c0392b;
+  border-top: none;
+  transform: rotate(15deg);
+  animation: scarfWave 2s ease-in-out infinite;
+}
+
+@keyframes scarfWave {
+  0%, 100% { transform: rotate(15deg); }
+  50% { transform: rotate(25deg); }
+}
+
+.spy-arm-left, .spy-arm-right {
+  position: absolute;
+  top: 85px;
+  z-index: 6;
+}
+
+.spy-arm-left {
+  left: -25px;
+  transform: rotate(-30deg);
+  animation: armWave 1s ease-in-out infinite;
+}
+
+.spy-arm-right {
+  right: -25px;
+  transform: rotate(30deg);
+  animation: armWaveRight 1s ease-in-out infinite;
+}
+
+@keyframes armWave {
+  0%, 100% { transform: rotate(-30deg) translateY(0); }
+  50% { transform: rotate(-45deg) translateY(-5px); }
+}
+
+@keyframes armWaveRight {
+  0%, 100% { transform: rotate(30deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(-5px); }
+}
+
+.spy-mitten {
+  width: 25px;
+  height: 30px;
+  background: #e74c3c;
+  border-radius: 50%;
+  border: 3px solid #c0392b;
+}
+
+
+/* ==================== */
+/* ENVELOPE (GINGERBREAD HOUSE) */
+/* ==================== */
+
+.envelope-wrapper {
+  position: relative;
+  width: var(--envelope-width);
+  height: var(--envelope-height);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Base Gingerbread Color */
+:root {
+  --gingerbread-color: #cd853f;
+  --gingerbread-dark: #a0522d;
+  --icing-white: #ffffff;
+  --candy-red: #d32f2f;
+  --candy-green: #2e7d32;
+  --candy-yellow: #fbc02d;
+  --candy-orange: #fb8c00;
+  --candy-blue: #1976d2;
+}
+
+/* Inside of Envelope (Darker) */
+.envelope-back {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #5d4037;
+  border-radius: 5px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Card inside */
+.card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 90%;
+  background: linear-gradient(145deg, #ffffff, #fafafa);
+  border-radius: 5px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--accent-color);
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.card h1 {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  color: var(--accent-color);
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+.card p {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.decorative-elements {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.decorative-star {
+  color: var(--gold);
+  font-size: 1.2rem;
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+/* GINGERBREAD FRONT FACE (Main Body) */
+.gingerbread-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--gingerbread-color);
+  /* Texture effect using noise is hard in CSS, using gradient instead */
+  background-image: 
+    radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 10px 10px;
+  border: 6px solid var(--icing-white);
+  border-radius: 5px;
+  z-index: 3;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+  /* Cut out top for the card to stick out technically, but simpler to just overlay */
+  /* Actually for the envelope effect we need the card to slide OUT */
+  /* So this front face must be z-index higher than card */
+}
+
+/* Open Animation Logic needs to be adjusted. 
+   Usually flaps open. Here the 'roof' is the flap.
+   The front face stays.
+*/
+.envelope-wrapper.open .flap-top {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.open .card {
+  transform: translateX(-50%) translateY(-100px);
+  z-index: 2;
+}
+
+/* WINDOWS */
+.gb-window {
+  position: absolute;
+  top: 40px;
+  width: 50px;
+  height: 50px;
+  background: #5d4037;
+  border: 4px solid var(--icing-white);
+  border-radius: 4px;
+}
+
+.left-window { left: 30px; }
+.right-window { right: 30px; }
+
+.gb-pane {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, transparent 45%, var(--icing-white) 45%, var(--icing-white) 55%, transparent 55%),
+              linear-gradient(to bottom, transparent 45%, var(--icing-white) 45%, var(--icing-white) 55%, transparent 55%);
+}
+
+.gb-sill {
+  position: absolute;
+  bottom: -8px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: 8px;
+  background: var(--icing-white);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.gb-sill::before, .gb-sill::after {
+  content:''; width: 6px; height: 6px; border-radius: 50%;
+}
+.gb-sill::before { background: var(--candy-red); }
+.gb-sill::after { background: var(--candy-green); }
+
+
+/* DOOR */
+.gb-door {
+  position: absolute;
+  bottom: 0px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 80px;
+  background: #d32f2f;
+  border-radius: 30px 30px 0 0;
+  /* White border around door */
+  border: 4px solid white;
+  border-bottom: none;
+  /* Texture */
+  background-image: 
+      linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+  background-size: 8px 8px;
+}
+
+.gb-door-frame {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 8px);
+  /* Green dashed border logic */
+  border: 4px dashed #2e7d32;
+  border-bottom: none;
+  border-radius: 35px 35px 0 0; 
+  pointer-events: none;
+}
+
+.gb-door-knob {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* TEXT */
+.gb-text {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  color: #5d4037;
+  font-size: 12px;
+  text-align: right;
+  transform: rotate(-5deg);
+  opacity: 0.8;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* TOP FLAP (ROOF) */
+.flap-top {
+  position: absolute;
+  top: -140px; /* Position above the body */
+  left: 0;
+  width: 100%;
+  height: 0;
+  /* Create triangle shape pointing UP */
+  border-style: solid;
+  border-width: 0 150px 140px 150px;
+  border-color: transparent transparent var(--gingerbread-color) transparent;
+  transform-origin: bottom;
+  transition: transform 0.6s ease-in-out, z-index 0.6s;
+  z-index: 5;
+}
+
+/* Roof Icing (Scalloped Edge) */
+.roof-icing {
+  position: absolute;
+  /* Align at the bottom of the 140px high roof triangle. 
+     Since content box is 0 height at top, we maximize 'top'.
+     Triangle height = 140px. Icing height = 20px.
+     Start at 125px to overlap slightly or 140 to hang?
+     Let's overlap the edge: 125px.
+  */
+  top: 125px; 
+  bottom: auto;
+  left: -150px;
+  width: 300px;
+  height: 20px;
+  background-color: transparent;
+  /* Scallop pattern using radial gradient */
+  background-image: radial-gradient(circle at 50% 0, white 70%, transparent 71%);
+  background-size: 30px 20px; /* Width of each scallop */
+  background-repeat: repeat-x;
+  background-position: bottom;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,0.1));
+  z-index: 6;
+}
+
+/* Roof Candies - Adjusted for Upward Triangle */
+.roof-candies {
+  position: absolute;
+  /* The border-bottom creates a triangle from y=0 to y=140 relative to box?
+     No, it occupies the height.
+     We need to check coordinate system.
+  */
+  top: 0; 
+  left: -150px;
+  width: 300px;
+  height: 140px;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: polygon(50% 0, 0% 100%, 100% 100%); /* Match Upward Triangle */
+}
+
+/* Adjust candy positions for Upward Triangle */
+/* Tip is at top-center (50% 0). Base is at 100%. */
+.c1 { top: 95px; left: 20px; }
+.c2 { top: 70px; left: 45px; }
+.c3 { top: 45px; left: 70px; }
+.c4 { top: 20px; left: 95px; }
+.c5 { top: 10px; left: 120px; } /* Near tip */
+
+/* Right side */
+.c6 { top: 10px; left: 164px; }
+.c7 { top: 20px; left: 189px; }
+.c8 { top: 45px; left: 214px; }
+.c9 { top: 70px; left: 239px; }
+.c10 { top: 95px; left: 264px; }
+
+/* Middle */
+.c11 { top: 50px; left: 142px; width: 16px; height: 16px; background: white; border: 2px solid red; }
+
+/* Seal Position - Adjusted */
+.wax-seal {
+  position: absolute;
+  bottom: 0px; /* At the hinge/base of the roof */
+  left: 50%;
+  transform: translateX(-50%) translateY(50%); /* Center on the seam */
+  width: 40px;
+  height: 40px;
+  z-index: 6;
+}
+
+/* Chimney Connection - attached to Roof? or Body? */
+/* Attached to body is easier, behind. */
+.chimney {
+    top: -40px;
+}
+
+
+/* ==================== */
+/* FOOTER & CHASE SCENE */
+/* ==================== */
+
+.footer-ground {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.9) 100%);
+  z-index: 1;
+}
+
+.chase-scene {
+  position: fixed;
+  bottom: 35px;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Running Snowman */
+.running-snowman {
+  position: absolute;
+  bottom: -45px;
+  left: -80px;
+  transform: scale(0.9);
+  animation: runAcross 12s linear infinite;
+}
+
+.running-snowman-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: runBounce 0.25s ease-in-out infinite;
+}
+
+.run-head {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(145deg, #ffffff 0%, #e8e8e8 100%);
+  border-radius: 50%;
+  position: relative;
+  border: 3px solid #333;
+  z-index: 5;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.run-eyes {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.run-eye {
+  width: 8px;
+  height: 8px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.run-mouth {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.run-nose {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: orange;
+  border-radius: 50%;
+}
+
+.run-cheeks {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.run-cheek {
+  width: 8px;
+  height: 5px;
+  background: #ffb6c1;
+  border-radius: 50%;
+}
+
+.run-hat {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.run-hat-top {
+  width: 28px;
+  height: 22px;
+  background: linear-gradient(180deg, #c0392b 0%, #a02020 100%);
+  border-radius: 4px 4px 0 0;
+  border: 2px solid #8b1a1a;
+  position: relative;
+}
+
+.run-hat-top::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.run-hat-brim {
+  width: 40px;
+  height: 8px;
+  background: #fff;
+  border-radius: 4px;
+  margin-left: -6px;
+  border: 2px solid #ddd;
+}
+
+.run-middle {
+  width: 55px;
+  height: 50px;
+  background: linear-gradient(145deg, #ffffff 0%, #e8e8e8 100%);
+  border-radius: 50%;
+  margin-top: -12px;
+  border: 3px solid #333;
+  z-index: 4;
+  position: relative;
+}
+
+.run-buttons {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.run-button {
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.run-bottom {
+  width: 70px;
+  height: 65px;
+  background: linear-gradient(145deg, #ffffff 0%, #e8e8e8 100%);
+  border-radius: 50%;
+  margin-top: -15px;
+  border: 3px solid #333;
+  z-index: 3;
+}
+
+.run-scarf {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 10px;
+  background: #e74c3c;
+  border-radius: 5px;
+  z-index: 6;
+  border: 2px solid #c0392b;
+}
+
+.run-scarf-tail {
+  position: absolute;
+  top: 5px;
+  right: -25px;
+  width: 30px;
+  height: 10px;
+  background: #e74c3c;
+  border-radius: 5px;
+  animation: scarfFlap 0.2s ease-in-out infinite alternate;
+  border: 2px solid #c0392b;
+}
+
+@keyframes scarfFlap {
+  0% { transform: rotate(-15deg) translateY(-3px); }
+  100% { transform: rotate(15deg) translateY(3px); }
+}
+
+.run-arm-left, .run-arm-right {
+  position: absolute;
+  top: 60px;
+  z-index: 7;
+}
+
+.run-arm-left {
+  left: -20px;
+  animation: armPump 0.3s ease-in-out infinite;
+}
+
+.run-arm-right {
+  right: -20px;
+  animation: armPump 0.3s ease-in-out infinite reverse;
+}
+
+@keyframes armPump {
+  0% { transform: rotate(-60deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+.run-mitten {
+  width: 18px;
+  height: 22px;
+  background: #e74c3c;
+  border-radius: 50%;
+  border: 3px solid #c0392b;
+}
+
+/* Chasing Reindeer */
+.chasing-reindeer {
+  position: absolute;
+  bottom: 5px;
+  left: -80px;
+  animation: runAcross 12s linear infinite;
+  animation-delay: 1.5s;
+  transform: scale(0.9);
+}
+
+.reindeer-body {
+  position: relative;
+  animation: reindeerBounce 0.25s ease-in-out infinite;
+}
+
+.reindeer-torso {
+  width: 75px;
+  height: 45px;
+  background: linear-gradient(145deg, #a0522d 0%, #8B4513 50%, #654321 100%);
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  border: 3px solid #3d2314;
+}
+
+.reindeer-head {
+  position: absolute;
+  right: -32px;
+  top: -12px;
+  width: 45px;
+  height: 38px;
+  background: linear-gradient(145deg, #a0522d 0%, #8B4513 100%);
+  border-radius: 50% 60% 50% 40%;
+  border: 3px solid #3d2314;
+  z-index: 2;
+}
+
+.reindeer-eye {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 10px;
+  height: 10px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.reindeer-nose {
+  position: absolute;
+  top: 18px;
+  right: -6px;
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle at 30% 30%, #ff4444, #cc0000);
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff0000, 0 0 25px #ff000080;
+  animation: noseGlow 0.5s ease-in-out infinite alternate;
+}
+
+.reindeer-antlers {
+  position: absolute;
+  top: -22px;
+  right: 10px;
+}
+
+.antler {
+  position: absolute;
+  width: 6px;
+  height: 25px;
+  background: #654321;
+  border-radius: 3px;
+}
+
+.antler-left {
+  left: 0;
+  transform: rotate(-25deg);
+}
+
+.antler-right {
+  left: 18px;
+  transform: rotate(25deg);
+}
+
+.antler::before, .antler::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 15px;
+  background: #654321;
+  border-radius: 2px;
+}
+
+.antler::before {
+  top: 5px;
+  left: -8px;
+  transform: rotate(-45deg);
+}
+
+.antler::after {
+  top: 12px;
+  left: -6px;
+  transform: rotate(-35deg);
+}
+
+.reindeer-legs {
+  position: absolute;
+  bottom: -22px;
+  left: 10px;
+  width: 60px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reindeer-leg {
+  width: 8px;
+  height: 25px;
+  background: #654321;
+  border-radius: 4px;
+  transform-origin: top;
+}
+
+.reindeer-leg:nth-child(1) { animation: legRun 0.2s ease-in-out infinite; }
+.reindeer-leg:nth-child(2) { animation: legRun 0.2s ease-in-out infinite reverse; }
+.reindeer-leg:nth-child(3) { animation: legRun 0.2s ease-in-out infinite; animation-delay: 0.1s; }
+.reindeer-leg:nth-child(4) { animation: legRun 0.2s ease-in-out infinite reverse; animation-delay: 0.1s; }
+
+@keyframes legRun {
+  0% { transform: rotate(-35deg); }
+  100% { transform: rotate(35deg); }
+}
+
+.reindeer-tail {
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  width: 18px;
+  height: 12px;
+  background: #a0522d;
+  border-radius: 50%;
+  animation: tailWag 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes tailWag {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes runAcross {
+  0% { left: -150px; }
+  100% { left: calc(100% + 150px); }
+}
+
+@keyframes runBounce {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes reindeerBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Floating Decorations */
+.floating-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-star {
+  position: absolute;
+  color: var(--gold);
+  font-size: 20px;
+  animation: float 4s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.floating-star:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.floating-star:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+.floating-star:nth-child(3) { top: 60%; left: 5%; animation-delay: 2s; }
+.floating-star:nth-child(4) { top: 70%; right: 8%; animation-delay: 0.5s; }
+.floating-star:nth-child(5) { top: 40%; left: 15%; animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.click-hint {
+  position: absolute;
+  bottom: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ==================== */
+/* NEW FEATURES         */
+/* ==================== */
+
+/* Music Control */
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.music-control:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) rotate(10deg);
+}
+
+.music-control.playing {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--accent-color);
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* Edit Button */
+.edit-btn {
+  position: absolute;
+  bottom: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 40, 64, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  transform: translateY(30px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+}
+
+.modal h2 {
+  color: var(--accent-color);
+  margin-bottom: 20px;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 2.2rem;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.modal input, .modal textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.modal input:focus, .modal textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-save {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-save:hover {
+  background: #a93226;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(192, 57, 43, 0.3);
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #555;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background: #e0e0e0;
+}
+
+
+/* ==================== */
+/* INTERACTIVE ELEMENTS */
+
+.gcash-content {
+    background: #f4f6f0;
+    border: 5px solid #007bff;
+    color: #333;
+    text-align: center;
+}
+
+.gcash-content h2 {
+    color: #007bff;
+}
+
+/* ==================== */
+
+/* Moon for Santa Trigger */
+.moon {
+  position: fixed;
+  top: 50px;
+  right: 100px;
+  width: 80px;
+  height: 80px;
+  background: #f4f6f0;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #f4f6f0;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 60px #fff;
+}
+
+.crater {
+  position: absolute;
+  background: #e6e6e6;
+  border-radius: 50%;
+  opacity: 0.8;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.c1 { width: 20px; height: 20px; top: 15px; left: 20px; }
+.c2 { width: 10px; height: 10px; top: 45px; left: 45px; }
+.c3 { width: 15px; height: 15px; top: 50px; left: 15px; }
+
+/* Snowman Wiggle Interaction */
+.wiggling {
+  animation: wiggleEffect 0.5s ease-in-out infinite;
+}
+
+@keyframes wiggleEffect {
+  0% { transform: rotate(0deg) scale(1.1); }
+  25% { transform: rotate(-10deg) scale(1.1); }
+  75% { transform: rotate(10deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1.1); }
+}
+
+.moon-hint {
+    position: fixed;
+    top: 140px;
+    right: 90px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    opacity: 0.8;
+    pointer-events: none;
+    animation: pulse 2s infinite;
+    z-index: 10;
+}
+
+/* Reindeer Hopping Interaction */
+.hopping {
+  animation: hopEffect 0.8s ease forwards !important;
+}
+
+@keyframes hopEffect {
+  0% { transform: translateY(0) scale(0.9); }
+  50% { transform: translateY(-30px) scale(0.9); }
+  100% { transform: translateY(0) scale(0.9); }
+}
+
+/* Refined Envelope Unfolding (Override previous if needed) */
+.envelope-wrapper.open .card {
+  transform: translateX(-50%) translateY(-180px) scale(1.1); /* Pop out more */
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bounce effect */
+  z-index: 15; /* Ensure in front of everything */
+}
+
+/* ==================== */
+/* GERBERA DAISIES      */
+/* ==================== */
+
+.flowers-left, .flowers-right {
+  position: fixed;
+  bottom: 0px;
+  display: flex; /* Fix syntax highlighting confusion */
+  z-index: 5;
+  pointer-events: none;
+}
+
+.flowers-left {
+  left: -20px;
+}
+
+.flowers-right {
+  right: -20px;
+  flex-direction: row-reverse;
+}
+
+/* Base Daisy */
+.daisy {
+  position: relative;
+  width: 80px; /* Medium Size */
+  height: 80px;
+  margin: 0 -15px; /* Overlap slightly */
+  animation: swayFlower 3s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+.d1, .d6 { bottom: -10px; transform: scale(0.9); animation-delay: 0s; }
+.d2, .d5 { bottom: 10px; z-index: 2; animation-delay: 1s; }
+.d3, .d4 { bottom: -5px; transform: scale(0.95); animation-delay: 2s; }
+
+@keyframes swayFlower {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+
+/* Flower Construction */
+.daisy-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25%;
+  height: 25%; /* 20px */
+  background: radial-gradient(circle, #3e2723 20%, #ffeb3b 100%);
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.daisy-petals {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* Using conic-gradient to create many petals visually */
+  background: 
+    repeating-conic-gradient(
+      var(--petal-color) 0deg 10deg, 
+      transparent 10deg 20deg
+    ),
+    repeating-conic-gradient(
+      var(--petal-color-dark) 0deg 10deg, 
+      transparent 10deg 20deg
+    );
+  /* The second gradient needs to be offset to fill gaps if we want dense petals */
+  /* Actually, simpler approach for "Gerbera" (dense petals): */
+  background: conic-gradient(
+    var(--petal-color) 0deg 10deg,
+    var(--petal-color-dark) 10deg 20deg,
+    var(--petal-color) 20deg 30deg,
+    var(--petal-color-dark) 30deg 40deg,
+    var(--petal-color) 40deg 50deg,
+    var(--petal-color-dark) 50deg 60deg,
+    var(--petal-color) 60deg 70deg,
+    var(--petal-color-dark) 70deg 80deg,
+    var(--petal-color) 80deg 90deg,
+    var(--petal-color-dark) 90deg 100deg,
+    var(--petal-color) 100deg 110deg,
+    var(--petal-color-dark) 110deg 120deg,
+    var(--petal-color) 120deg 130deg,
+    var(--petal-color-dark) 130deg 140deg,
+    var(--petal-color) 140deg 150deg,
+    var(--petal-color-dark) 150deg 160deg,
+    var(--petal-color) 160deg 170deg,
+    var(--petal-color-dark) 170deg 180deg,
+    var(--petal-color) 180deg 190deg,
+    var(--petal-color-dark) 190deg 200deg,
+    var(--petal-color) 200deg 210deg,
+    var(--petal-color-dark) 210deg 220deg,
+    var(--petal-color) 220deg 230deg,
+    var(--petal-color-dark) 230deg 240deg,
+    var(--petal-color) 240deg 250deg,
+    var(--petal-color-dark) 250deg 260deg,
+    var(--petal-color) 260deg 270deg,
+    var(--petal-color-dark) 270deg 280deg,
+    var(--petal-color) 280deg 290deg,
+    var(--petal-color-dark) 290deg 300deg,
+    var(--petal-color) 300deg 310deg,
+    var(--petal-color-dark) 310deg 320deg,
+    var(--petal-color) 320deg 330deg,
+    var(--petal-color-dark) 330deg 340deg,
+    var(--petal-color) 340deg 350deg,
+    var(--petal-color-dark) 350deg 360deg
+  );
+  
+  /* Mask to make petals rounded at tips? Hard with conic. */
+  /* Let's use radial mask to cut out inner part? No inner is covered by center. */
+  /* To give petal shape, we need 'mask-image' with a radial repeating pattern? Complex. */
+  /* Alternative: Use SVG background or simply accept the 'fan' look for CSS art. */
+  /* Let's stick to the fan look but add a second layer for depth */
+  border-radius: 50%;
+  box-shadow: 0 4px 5px rgba(0,0,0,0.2);
+}
+
+/* Colors */
+.d1, .d4 { --petal-color: #f48fb1; --petal-color-dark: #ec407a; } /* Pink */
+.d2, .d5 { --petal-color: #ffcc80; --petal-color-dark: #fb8c00; } /* Orange */
+.d3, .d6 { --petal-color: #ce93d8; --petal-color-dark: #ab47bc; } /* Purple */
+
+
+/* ==================== */
+/* MOBILE RESPONSIVENESS */
+/* ==================== */
+
+/* ==================== */
+/* MOBILE RESPONSIVENESS */
+/* ==================== */
+
+@media (max-width: 768px) {
+  :root {
+    --envelope-width: 260px;
+    --envelope-height: 170px;
+  }
+
+  .santa-container {
+    transform: scale(0.6);
+    top: 20px;
+  }
+
+  .moon {
+      transform: scale(0.8);
+      right: 50px;
+      top: 30px;
+  }
+
+  .moon-hint {
+      top: 100px;
+      right: 40px;
+  }
+
+  .snowman-spy {
+    transform: scale(0.8);
+    margin-right: -10px;
+  }
+
+  /* Flowers adjust */
+  .daisy { width: 60px; height: 60px; }
+  .flowers-left { left: -10px; }
+  .flowers-right { right: -10px; }
+
+  .chase-scene {
+    height: 140px;
+    bottom: 20px;
+  }
+
+  .running-snowman {
+    transform: scale(0.7);
+    bottom: -35px;
+  }
+
+  .chasing-reindeer {
+    transform: scale(0.7);
+  }
+  
+  .card h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card p {
+    font-size: 0.75rem;
+  }
+  
+  /* Adjust roof for smaller envelope */
+  .flap-top {
+      border-width: 0 130px 120px 130px; /* Recalculate based on width */
+      top: -120px;
+  }
+  .roof-img { width: 260px; height: 120px; top: -120px; left: -130px; }
+  .roof-icing { width: 260px; left: -130px; }
+  .roof-candies { width: 260px; height: 120px; left: -130px; top: 0;}
+  
+  /* Update candy positions for smaller roof? 
+     Simplest is to scale the .flap-top container instead of re-doing borders?
+     No, border-hack doesn't scale well with transform alone if contents absolute.
+     Actually, transform: scale() is better for envelope size changes to keep proportions.
+     But we set var(--envelope-width). 
+  */
+}
+
+@media (max-width: 480px) {
+  :root {
+    --envelope-width: 240px; 
+    --envelope-height: 160px;
+    /* Scale whole wrapper instead? */
+  }
+
+  .envelope-wrapper {
+      /* Use scale to keep proportions of children (chimney, roof borders etc) intact 
+         without recalculating every pixel value */
+      transform: scale(0.75);
+      transform-origin: center bottom;
+      margin-bottom: 20px;
+  }
+
+  .envelope-wrapper:hover {
+      transform: scale(0.8); /* Maintain hover effect relative to base scale */
+  }
+
+  /* Reset variable variables as we use transform scale now */
+  /* Reverting root vars because transform handles it better for complex CSS shapes */
+  :root {
+      --envelope-width: 300px;
+      --envelope-height: 200px;
+  }
+  
+  /* Center properly */
+  .main-container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding-bottom: 100px;
+  }
+
+  .santa-container {
+    transform: scale(0.4);
+    top: 60px; /* Move down a bit */
+  }
+
+  .moon {
+      width: 60px;
+      height: 60px;
+      top: 20px;
+      right: 20px;
+  }
+
+  .moon-hint {
+      top: 85px;
+      right: 10px;
+      font-size: 12px;
+  }
+
+  /* Show spy snowman on small screens - hidden behind house (hat visible), pops out on click */
+  .snowman-spy {
+    display: block;
+    transform: scale(0.75) translateX(30px) !important; /* Tucked behind house */
+    position: fixed;
+    left: 20px;
+    bottom: 35%; /* Higher so hat peeks over roof area? */
+    top: auto;
+    z-index: 1; /* Behind the gingerbread house */
+    animation: none !important;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s; /* Bouncy pop */
+    cursor: pointer;
+  }
+  
+  /* Snowman pops out when clicked */
+  .snowman-spy.popped-out {
+    transform: scale(0.75) translateX(-60px) translateY(10px) !important; /* Pop out to LEFT (closer) */
+    z-index: 15; /* In front of the house */
+  }
+  
+  /* Ensure gingerbread house roof is visible */
+  .main-container {
+    padding-top: 80px;
+  }
+
+  /* Flowers - make smaller */
+  .daisy { width: 50px; height: 50px; }
+  .flowers-left { left: -5px; bottom: 0; }
+  .flowers-right { right: -5px; bottom: 0; }
+
+  .chase-scene {
+    height: 100px;
+    bottom: 40px; /* Above flowers */
+  }
+
+  .running-snowman {
+    transform: scale(0.5);
+    bottom: -20px;
+    animation-duration: 8s; /* Faster relative to screen */
+  }
+
+  .chasing-reindeer {
+    transform: scale(0.5);
+    animation-duration: 8s;
+  }
+  
+  .click-hint {
+    font-size: 14px;
+    bottom: -40px;
+  }
+  
+  .edit-btn {
+    bottom: -80px;
+    font-size: 0.9rem;
+  }
+  
+  /* Ensure modal fits */
+  .modal {
+      width: 85%;
+      padding: 20px;
+  }
+}
+
